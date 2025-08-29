@@ -12,8 +12,8 @@ export async function apiRequest(
   url: string,
   data?: unknown | undefined,
 ): Promise<Response> {
-  // Use environment variable or fallback to localhost:8000 for FastAPI backend
-  const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+  // Use environment variable or fallback to dynamic domain:8000 for FastAPI backend
+  const baseUrl = import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:8000`;
   const fullUrl = url.startsWith("/") ? `${baseUrl}${url}` : url;
   
   const res = await fetch(fullUrl, {
@@ -33,8 +33,8 @@ export const getQueryFn: <T>(options: {
 }) => QueryFunction<T> =
   ({ on401: unauthorizedBehavior }) =>
   async ({ queryKey }) => {
-    // Use environment variable or fallback to localhost:8000 for FastAPI backend
-    const baseUrl = import.meta.env.VITE_API_URL || "http://localhost:8000";
+    // Use environment variable or fallback to dynamic domain:8000 for FastAPI backend
+    const baseUrl = import.meta.env.VITE_API_URL || `${window.location.protocol}//${window.location.hostname}:8000`;
     const url = queryKey[0] as string;
     const fullUrl = url.startsWith("/") ? `${baseUrl}${url}` : url;
     
