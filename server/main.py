@@ -264,52 +264,8 @@ async def get_dashboard_stats():
         "today_appointments": len([a for a in appointments_db if a["date"] == "05-03-2025"]),
     }
 
-# Static files and SPA fallback  
-if os.getenv("NODE_ENV") == "development":
-    # In development, we need to build and serve the frontend
-    import subprocess
-    
-    # Build the frontend first
-    try:
-        print("Building frontend...")
-        result = subprocess.run(
-            ["npx", "vite", "build"],
-            cwd="client", 
-            capture_output=True,
-            text=True,
-            timeout=60
-        )
-        if result.returncode == 0:
-            print("Frontend built successfully")
-        else:
-            print(f"Frontend build failed: {result.stderr}")
-    except Exception as e:
-        print(f"Failed to build frontend: {e}")
-    
-    # Serve the built files
-    dist_dir = Path(__file__).parent.parent / "dist" / "public"
-    if dist_dir.exists():
-        app.mount("/", StaticFiles(directory=dist_dir, html=True), name="static")
-        print(f"Serving frontend from {dist_dir}")
-    else:
-        print(f"Dist directory not found at {dist_dir}")
-else:
-    # In production, serve static files from the dist directory
-    static_dir = Path(__file__).parent.parent / "dist"
-    if static_dir.exists():
-        app.mount("/static", StaticFiles(directory=static_dir), name="static")
-        
-        @app.get("/{full_path:path}")
-        async def serve_spa(full_path: str):
-            """Serve the SPA for all non-API routes"""
-            if full_path.startswith("api/"):
-                raise HTTPException(status_code=404, detail="API endpoint not found")
-            
-            index_file = static_dir / "index.html"
-            if index_file.exists():
-                return FileResponse(index_file)
-            raise HTTPException(status_code=404, detail="File not found")
+# FastAPI backend - API only, no frontend serving
 
 if __name__ == "__main__":
     import uvicorn
-    uvicorn.run(app, host="0.0.0.0", port=5000)
+    uvicorn.run(app, host="0.0.0.0", port=8000)
