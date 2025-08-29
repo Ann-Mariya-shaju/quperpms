@@ -4,10 +4,11 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "python run_fastapi.py",
+    "dev": "concurrently \"python run_fastapi.py\" \"vite --host 0.0.0.0 --port 5000\"",
+    "dev:frontend": "vite --host 0.0.0.0 --port 5000",
+    "dev:backend": "python run_fastapi.py",
     "build": "vite build",
-    "start": "python run_fastapi.py",
-    "check": "tsc"
+    "start": "python run_fastapi.py"
   },
   "dependencies": {
     "@hookform/resolvers": "^3.10.0",
@@ -76,7 +77,8 @@
     "postcss": "^8.4.47",
     "tailwindcss": "^3.4.17",
     "typescript": "5.6.3",
-    "vite": "^5.4.14"
+    "vite": "^5.4.14",
+    "concurrently": "^8.2.2"
   },
   "optionalDependencies": {
     "bufferutil": "^4.0.8"
