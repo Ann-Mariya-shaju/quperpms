@@ -22,6 +22,13 @@ Preferred communication style: Simple, everyday language.
 - **API Pattern**: RESTful API design with `/api` prefix routing and automatic OpenAPI documentation
 - **Development**: Uvicorn server with hot reload for development
 - **Features**: Built-in data validation, automatic API docs, CORS support
+- **Architecture**: Clean modular repository-first pattern with layered separation:
+  - `models/` → Pydantic schemas for request/response validation
+  - `repositories/` → Data access layer with hardcoded in-memory data and CRUD operations
+  - `services/` → Business logic layer that orchestrates repository calls
+  - `routes/` → HTTP layer with FastAPI routers that delegate to services
+  - `main.py` → Minimal app initialization with middleware and router includes
+  - `db/` → Stub files for future database implementation
 
 ## Data Storage
 - **ORM**: Drizzle ORM with PostgreSQL dialect
