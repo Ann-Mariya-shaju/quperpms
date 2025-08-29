@@ -30,8 +30,8 @@ export const AppointmentsSection = (): JSX.Element => {
   if (isLoading) {
     return (
       <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
-        <header className="w-full h-16 bg-app-secondary rounded-[4px_4px_0px_0px] overflow-hidden border-t border-r border-l border-solid border-[#2e2e2e26] flex items-center px-5">
-          <h2 className="[font-family:'Inter',Helvetica] font-semibold text-text text-2xl tracking-[-0.96px] leading-[normal]">
+        <header className="w-full h-16 bg-app-secondary rounded-t border border-b-0 border-gray-200 flex items-center px-6">
+          <h2 className="font-semibold text-text text-2xl tracking-tight font-inter">
             Today&apos;s Appointments
           </h2>
         </header>
@@ -45,8 +45,8 @@ export const AppointmentsSection = (): JSX.Element => {
   if (error) {
     return (
       <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
-        <header className="w-full h-16 bg-app-secondary rounded-[4px_4px_0px_0px] overflow-hidden border-t border-r border-l border-solid border-[#2e2e2e26] flex items-center px-5">
-          <h2 className="[font-family:'Inter',Helvetica] font-semibold text-text text-2xl tracking-[-0.96px] leading-[normal]">
+        <header className="w-full h-16 bg-app-secondary rounded-t border border-b-0 border-gray-200 flex items-center px-6">
+          <h2 className="font-semibold text-text text-2xl tracking-tight font-inter">
             Today&apos;s Appointments
           </h2>
         </header>
@@ -59,8 +59,8 @@ export const AppointmentsSection = (): JSX.Element => {
 
   return (
     <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
-      <header className="w-full h-16 bg-app-secondary rounded-[4px_4px_0px_0px] overflow-hidden border-t border-r border-l border-solid border-[#2e2e2e26] flex items-center px-5">
-        <h2 className="[font-family:'Inter',Helvetica] font-semibold text-text text-2xl tracking-[-0.96px] leading-[normal]">
+      <header className="w-full h-16 bg-app-secondary rounded-t border border-b-0 border-gray-200 flex items-center px-6">
+        <h2 className="font-semibold text-text text-2xl tracking-tight font-inter">
           Today&apos;s Appointments
         </h2>
       </header>
@@ -68,29 +68,29 @@ export const AppointmentsSection = (): JSX.Element => {
       <div className="w-full">
         <Table>
           <TableHeader>
-            <TableRow className="bg-[#eeeeee] border-t border-b border-l border-solid border-[#2e2e2e26]">
-              <TableHead className="w-[69px] h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+            <TableRow className="bg-gray-50 border-t border-l border-r border-gray-200">
+              <TableHead className="w-16 h-14 px-4 py-3 text-center font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Sl No:
               </TableHead>
-              <TableHead className="w-[129px] h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-32 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Patient ID
               </TableHead>
-              <TableHead className="w-[152px] h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-36 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Patient
               </TableHead>
-              <TableHead className="w-[152px] h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-32 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Date
               </TableHead>
-              <TableHead className="w-[120px] h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-28 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Time
               </TableHead>
-              <TableHead className="w-44 h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-40 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Attending Dentist
               </TableHead>
-              <TableHead className="w-40 h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-36 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Purpose of visit
               </TableHead>
-              <TableHead className="w-[138px] h-14 p-[19px] opacity-65 [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+              <TableHead className="w-32 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter">
                 Status
               </TableHead>
             </TableRow>
@@ -99,36 +99,36 @@ export const AppointmentsSection = (): JSX.Element => {
             {appointments.map((appointment: Appointment, index: number) => (
               <TableRow
                 key={`appointment-${appointment.id}`}
-                className="bg-white border-b border-l border-solid border-[#2e2e2e26]"
+                className="bg-white border-b border-l border-r border-gray-200 hover:bg-gray-50 transition-colors"
               >
-                <TableCell className="w-[69px] h-14 p-[19px] text-center [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-16 h-14 px-4 py-3 text-center font-medium text-text text-sm font-inter border-r border-gray-200">
                   {index + 1}
                 </TableCell>
-                <TableCell className="w-[130px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-32 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
                   {appointment.patient_id}
                 </TableCell>
-                <TableCell className="w-[152px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-36 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
                   {appointment.patient_name}
                 </TableCell>
-                <TableCell className="w-[150px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-32 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
                   {appointment.date}
                 </TableCell>
-                <TableCell className="w-[121px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-28 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
                   {appointment.time}
                 </TableCell>
-                <TableCell className="w-[175px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-40 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
                   {appointment.attending_dentist}
                 </TableCell>
-                <TableCell className="w-[162px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
+                <TableCell className="w-36 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
                   {appointment.purpose_of_visit}
                 </TableCell>
-                <TableCell className="w-[137px] h-14 p-[19px] border-r border-solid border-[#2e2e2e26]">
-                  <Badge className={`h-8 border-[0.5px] border-solid border-[#2e2e2e26] [font-family:'Inter',Helvetica] font-medium text-sm tracking-[-0.56px] leading-[normal] ${
+                <TableCell className="w-32 h-14 px-4 py-3">
+                  <Badge className={`h-7 px-3 py-1 rounded-full border font-medium text-xs font-inter ${
                     appointment.status === "Scheduled" 
-                      ? "bg-[#daf3ff] text-[#10a4e5] hover:bg-[#daf3ff]"
+                      ? "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
                       : appointment.status === "Confirmed"
-                      ? "bg-[#d4edda] text-[#155724] hover:bg-[#d4edda]"
-                      : "bg-[#f8f9fa] text-[#6c757d] hover:bg-[#f8f9fa]"
+                      ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
+                      : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
                   }`}>
                     {appointment.status}
                   </Badge>

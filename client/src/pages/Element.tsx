@@ -11,30 +11,33 @@ export const Element = (): JSX.Element => {
       </div>
 
       <main className="flex-1 p-8">
-        <div className="flex flex-col w-[304px] items-start gap-2 mb-8">
-          <h1 className="relative self-stretch [font-family:'Inter',Helvetica] font-semibold text-text text-[32px] tracking-[-1.28px] leading-[normal]">
+        <div className="flex flex-col max-w-md items-start gap-3 mb-8">
+          <h1 className="font-semibold text-text text-3xl tracking-tight leading-tight font-inter">
             Welcome Back, Jack!
           </h1>
 
-          <p className="relative self-stretch opacity-65 [font-family:'Inter',Helvetica] font-normal text-text text-base tracking-[-0.64px] leading-[normal]">
+          <p className="opacity-70 font-normal text-text text-base tracking-normal leading-relaxed font-inter">
             Check your latest activity below.
           </p>
         </div>
 
-        <Card className="w-[260px] h-40 mb-8 bg-white rounded overflow-hidden shadow-[0px_4px_16px_#0000000d]">
-          <CardContent className="p-4 relative h-full">
-            <img
-              className="absolute w-8 h-8 top-[18px] left-4"
-              alt="Frame"
-              src="/figmaAssets/frame-188.svg"
-            />
-
-            <div className="absolute top-[65px] left-4 opacity-65 [font-family:'Inter',Helvetica] font-normal text-text text-base tracking-[-0.64px] leading-[normal] whitespace-nowrap">
-              Today&apos;s Appointments
+        <Card className="w-64 h-40 mb-8 bg-white rounded-lg shadow-lg border border-gray-100">
+          <CardContent className="p-6 h-full flex flex-col justify-between">
+            <div className="flex items-center gap-3">
+              <img
+                className="w-8 h-8"
+                alt="Calendar icon"
+                src="/figmaAssets/frame-188.svg"
+              />
+              <span className="opacity-70 font-medium text-text text-base font-inter">
+                Today&apos;s Appointments
+              </span>
             </div>
-
-            <div className="absolute top-[100px] left-4 font-semibold text-[32px] tracking-[-1.28px] [font-family:'Inter',Helvetica] text-text leading-[normal]">
-              8
+            
+            <div className="text-right">
+              <span className="font-bold text-4xl text-text tracking-tight font-inter">
+                8
+              </span>
             </div>
           </CardContent>
         </Card>
