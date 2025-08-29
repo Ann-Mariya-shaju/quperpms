@@ -33,7 +33,8 @@ export default defineConfig({
       strict: true,
       deny: ["**/.*"],
     },
-    allowedHosts: ["*"],
-    host: true
+    allowedHosts: ["06238913-20a9-4a6e-89d8-6d179765ae57-00-3j5qhkmzm38xs.spock.replit.dev"],
+    host: true,
+    origin: "*"    
   },
 });
