@@ -13,15 +13,15 @@ Preferred communication style: Simple, everyday language.
 - **UI Library**: Shadcn/UI components built on top of Radix UI primitives
 - **Styling**: Tailwind CSS with custom design tokens and CSS variables for theming
 - **Routing**: Wouter for lightweight client-side routing
-- **State Management**: TanStack React Query for server state management and data fetching
+- **State Management**: TanStack React Query for server state management with no caching (always fresh data)
 - **Forms**: React Hook Form with Zod validation through Hookform resolvers
 
 ## Backend Architecture  
-- **Runtime**: Node.js with Express.js framework
-- **Language**: TypeScript with ES modules
-- **API Pattern**: RESTful API design with `/api` prefix routing
-- **Development**: Hot module replacement via Vite middleware integration
-- **Build**: ESBuild for production bundling with external packages
+- **Runtime**: Python 3.11 with FastAPI framework
+- **Language**: Python with async/await support
+- **API Pattern**: RESTful API design with `/api` prefix routing and automatic OpenAPI documentation
+- **Development**: Uvicorn server with hot reload for development
+- **Features**: Built-in data validation, automatic API docs, CORS support
 
 ## Data Storage
 - **ORM**: Drizzle ORM with PostgreSQL dialect

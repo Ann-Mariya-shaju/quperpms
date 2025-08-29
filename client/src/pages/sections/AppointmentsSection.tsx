@@ -1,4 +1,5 @@
 import React from "react";
+import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import {
   Table,
@@ -9,90 +10,53 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-const appointmentsData = [
-  {
-    slNo: 1,
-    patientId: "P-001",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 2,
-    patientId: "P-002",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 3,
-    patientId: "P-003",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 4,
-    patientId: "P-004",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 5,
-    patientId: "P-005",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 6,
-    patientId: "P-006",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 7,
-    patientId: "P-007",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-  {
-    slNo: 8,
-    patientId: "P-008",
-    patient: "Sofia Paul",
-    date: "05-03-2025",
-    time: "10:30 am",
-    attendingDentist: "Dr. Clara",
-    purposeOfVisit: "General Checkup",
-    status: "Scheduled",
-  },
-];
+interface Appointment {
+  id: number;
+  patient_id: string;
+  patient_name: string;
+  date: string;
+  time: string;
+  attending_dentist: string;
+  purpose_of_visit: string;
+  status: string;
+}
 
 export const AppointmentsSection = (): JSX.Element => {
+  const { data: appointments = [], isLoading, error } = useQuery<Appointment[]>({
+    queryKey: ["/api/appointments"],
+    enabled: true,
+  });
+
+  if (isLoading) {
+    return (
+      <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
+        <header className="w-full h-16 bg-app-secondary rounded-[4px_4px_0px_0px] overflow-hidden border-t border-r border-l border-solid border-[#2e2e2e26] flex items-center px-5">
+          <h2 className="[font-family:'Inter',Helvetica] font-semibold text-text text-2xl tracking-[-0.96px] leading-[normal]">
+            Today&apos;s Appointments
+          </h2>
+        </header>
+        <div className="w-full p-8 text-center">
+          <p className="text-gray-500">Loading appointments...</p>
+        </div>
+      </section>
+    );
+  }
+
+  if (error) {
+    return (
+      <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
+        <header className="w-full h-16 bg-app-secondary rounded-[4px_4px_0px_0px] overflow-hidden border-t border-r border-l border-solid border-[#2e2e2e26] flex items-center px-5">
+          <h2 className="[font-family:'Inter',Helvetica] font-semibold text-text text-2xl tracking-[-0.96px] leading-[normal]">
+            Today&apos;s Appointments
+          </h2>
+        </header>
+        <div className="w-full p-8 text-center">
+          <p className="text-red-500">Error loading appointments. Please try again.</p>
+        </div>
+      </section>
+    );
+  }
+
   return (
     <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
       <header className="w-full h-16 bg-app-secondary rounded-[4px_4px_0px_0px] overflow-hidden border-t border-r border-l border-solid border-[#2e2e2e26] flex items-center px-5">
@@ -132,19 +96,19 @@ export const AppointmentsSection = (): JSX.Element => {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {appointmentsData.map((appointment, index) => (
+            {appointments.map((appointment: Appointment, index: number) => (
               <TableRow
-                key={`appointment-${index}`}
+                key={`appointment-${appointment.id}`}
                 className="bg-white border-b border-l border-solid border-[#2e2e2e26]"
               >
                 <TableCell className="w-[69px] h-14 p-[19px] text-center [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
-                  {appointment.slNo}
+                  {index + 1}
                 </TableCell>
                 <TableCell className="w-[130px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
-                  {appointment.patientId}
+                  {appointment.patient_id}
                 </TableCell>
                 <TableCell className="w-[152px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
-                  {appointment.patient}
+                  {appointment.patient_name}
                 </TableCell>
                 <TableCell className="w-[150px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
                   {appointment.date}
@@ -153,13 +117,19 @@ export const AppointmentsSection = (): JSX.Element => {
                   {appointment.time}
                 </TableCell>
                 <TableCell className="w-[175px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
-                  {appointment.attendingDentist}
+                  {appointment.attending_dentist}
                 </TableCell>
                 <TableCell className="w-[162px] h-14 p-[19px] [font-family:'Inter',Helvetica] font-medium text-text text-base tracking-[-0.64px] leading-[normal] border-r border-solid border-[#2e2e2e26]">
-                  {appointment.purposeOfVisit}
+                  {appointment.purpose_of_visit}
                 </TableCell>
                 <TableCell className="w-[137px] h-14 p-[19px] border-r border-solid border-[#2e2e2e26]">
-                  <Badge className="h-8 bg-[#daf3ff] text-[#10a4e5] border-[0.5px] border-solid border-[#2e2e2e26] [font-family:'Inter',Helvetica] font-medium text-sm tracking-[-0.56px] leading-[normal] hover:bg-[#daf3ff]">
+                  <Badge className={`h-8 border-[0.5px] border-solid border-[#2e2e2e26] [font-family:'Inter',Helvetica] font-medium text-sm tracking-[-0.56px] leading-[normal] ${
+                    appointment.status === "Scheduled" 
+                      ? "bg-[#daf3ff] text-[#10a4e5] hover:bg-[#daf3ff]"
+                      : appointment.status === "Confirmed"
+                      ? "bg-[#d4edda] text-[#155724] hover:bg-[#d4edda]"
+                      : "bg-[#f8f9fa] text-[#6c757d] hover:bg-[#f8f9fa]"
+                  }`}>
                     {appointment.status}
                   </Badge>
                 </TableCell>
