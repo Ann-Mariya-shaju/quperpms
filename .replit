@@ -28,7 +28,7 @@ localPort = 24678
 externalPort = 3000
 
 [workflows]
-runButton = "Project"
+runButton = "Start application"
 
 [[workflows.workflow]]
 name = "Project"
@@ -50,7 +50,7 @@ args = "python run_fastapi.py"
 
 [[workflows.workflow.tasks]]
 task = "shell.exec"
-args = "npx vite --host 0.0.0.0 --port 5000"
+args = "npx vite --host 0.0.0.0 --port 5000 --allowedHosts all"
 
 [[workflows.workflow]]
 name = "ToothClub Full Stack"
