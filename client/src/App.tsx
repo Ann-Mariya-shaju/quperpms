@@ -9,6 +9,8 @@ import { Element } from "@/pages/Element";
 import { AppointmentsList } from "@/pages/AppointmentsList";
 import { AppointmentDetail } from "@/pages/AppointmentDetail";
 import CreateAppointment from "@/pages/CreateAppointment";
+import { PatientsList } from "@/pages/PatientsList";
+import PatientProfile from "@/pages/PatientProfile";
 
 function Router() {
   return (
@@ -18,6 +20,8 @@ function Router() {
       <Route path="/appointments" component={AppointmentsList} />
       <Route path="/appointments/new" component={CreateAppointment} />
       <Route path="/appointments/:id" component={AppointmentDetail} />
+      <Route path="/patients" component={PatientsList} />
+      <Route path="/patients/:id" component={PatientProfile} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
