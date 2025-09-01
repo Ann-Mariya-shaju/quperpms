@@ -1,45 +1,38 @@
 import React from "react";
 import { Button } from "@/components/ui/button";
+import { Link, useLocation } from "wouter";
 
 const menuItems = [
   {
     id: "dashboard",
     label: "Dashboard",
-    icon: "/figmaAssets/group.png",
-    isActive: true,
-    textColor: "text-app-primary",
+    path: "/",
   },
   {
     id: "appointments",
     label: "Appointments",
-    icon: "/figmaAssets/group-1.png",
-    isActive: false,
-    textColor: "text-text opacity-65",
+    path: "/appointments",
   },
   {
     id: "patients",
     label: "Patients",
-    icon: "/figmaAssets/group-2.png",
-    isActive: false,
-    textColor: "text-text opacity-65",
+    path: "/patients",
   },
   {
     id: "invoices",
     label: "Invoices",
-    icon: "/figmaAssets/group-3.png",
-    isActive: false,
-    textColor: "text-text opacity-65",
+    path: "/invoices",
   },
   {
     id: "settings",
     label: "Settings",
-    icon: "/figmaAssets/group-4.png",
-    isActive: false,
-    textColor: "text-text opacity-65",
+    path: "/settings",
   },
 ];
 
 export const WelcomeSection = (): JSX.Element => {
+  const [location] = useLocation();
+
   return (
     <aside className="w-16 md:w-[240px] h-screen bg-[#3b82f6] flex flex-col transition-all duration-300">
       <header className="flex w-full items-center gap-3 px-3 md:px-4 py-6">
@@ -57,15 +50,17 @@ export const WelcomeSection = (): JSX.Element => {
         </h2>
 
         <div className="flex flex-col items-start gap-1 w-full">
-          {menuItems.map((item) => (
-            <Button
-              key={item.id}
-              variant="ghost"
-              className={`px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-white/10 ${
-                item.isActive ? "bg-white/20" : ""
-              }`}
-              title={item.label}
-            >
+          {menuItems.map((item) => {
+            const isActive = location === item.path;
+            return (
+            <Link key={item.id} href={item.path}>
+              <Button
+                variant="ghost"
+                className={`px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-white/10 ${
+                  isActive ? "bg-white/20" : ""
+                }`}
+                title={item.label}
+              >
               <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
                 {item.id === "dashboard" && (
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -95,13 +90,15 @@ export const WelcomeSection = (): JSX.Element => {
               </div>
               <span
                 className={`font-medium text-sm tracking-tight leading-normal font-inter hidden md:block ${
-                  item.isActive ? "text-white" : "text-white/70"
+                  isActive ? "text-white" : "text-white/70"
                 }`}
               >
                 {item.label}
               </span>
             </Button>
-          ))}
+            </Link>
+            );
+          })}
         </div>
       </nav>
 

@@ -6,12 +6,16 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/not-found";
 
 import { Element } from "@/pages/Element";
+import { AppointmentsList } from "@/pages/AppointmentsList";
+import { AppointmentDetail } from "@/pages/AppointmentDetail";
 
 function Router() {
   return (
     <Switch>
       {/* Add pages below */}
       <Route path="/" component={Element} />
+      <Route path="/appointments" component={AppointmentsList} />
+      <Route path="/appointments/:id" component={AppointmentDetail} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
