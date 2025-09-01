@@ -41,18 +41,18 @@ const menuItems = [
 
 export const WelcomeSection = (): JSX.Element => {
   return (
-    <aside className="w-[280px] h-screen bg-[#157bf9] flex flex-col">
-      <header className="flex w-full items-center gap-2 px-6 py-8">
-        <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
+    <aside className="w-16 md:w-[280px] h-screen bg-[#157bf9] flex flex-col transition-all duration-300">
+      <header className="flex w-full items-center gap-2 px-3 md:px-6 py-8">
+        <div className="w-8 h-8 bg-white rounded flex items-center justify-center flex-shrink-0">
           <span className="text-[#157bf9] font-bold text-sm">TC</span>
         </div>
-        <h1 className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-semibold text-white text-2xl tracking-[-1.92px] leading-[normal]">
+        <h1 className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-semibold text-white text-2xl tracking-[-1.92px] leading-[normal] hidden md:block">
           ToothClub
         </h1>
       </header>
 
-      <nav className="flex flex-col items-start gap-4 px-6 flex-1">
-        <h2 className="opacity-70 [font-family:'Inter',Helvetica] font-medium text-white text-base tracking-[-0.64px] leading-[normal]">
+      <nav className="flex flex-col items-start gap-4 px-3 md:px-6 flex-1">
+        <h2 className="opacity-70 [font-family:'Inter',Helvetica] font-medium text-white text-base tracking-[-0.64px] leading-[normal] hidden md:block">
           Menu
         </h2>
 
@@ -61,11 +61,12 @@ export const WelcomeSection = (): JSX.Element => {
             <Button
               key={item.id}
               variant="ghost"
-              className={`px-3 py-2.5 h-auto flex items-center gap-3 w-full justify-start hover:bg-[#0066e6] ${
+              className={`px-2 md:px-3 py-2.5 h-auto flex items-center gap-3 w-full justify-center md:justify-start hover:bg-[#0066e6] ${
                 item.isActive ? "bg-[#0066e6]" : ""
               }`}
+              title={item.label}
             >
-              <div className="w-6 h-6 flex items-center justify-center">
+              <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
                 {item.id === "dashboard" && (
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/>
@@ -93,7 +94,7 @@ export const WelcomeSection = (): JSX.Element => {
                 )}
               </div>
               <span
-                className={`[font-family:'Inter',Helvetica] font-medium text-base tracking-[-0.64px] leading-[normal] ${
+                className={`[font-family:'Inter',Helvetica] font-medium text-base tracking-[-0.64px] leading-[normal] hidden md:block ${
                   item.isActive ? "text-white" : "text-white opacity-70"
                 }`}
               >
@@ -104,15 +105,18 @@ export const WelcomeSection = (): JSX.Element => {
         </div>
       </nav>
 
-      <footer className="flex flex-col items-start gap-2 px-6 py-8">
+      <footer className="flex flex-col items-start gap-2 px-3 md:px-6 py-8">
         <Button
           variant="ghost"
-          className="px-3 py-2 h-auto flex items-center gap-3 w-full justify-start hover:bg-[#0066e6]"
+          className="px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start hover:bg-[#0066e6]"
+          title="Log out"
         >
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/>
-          </svg>
-          <span className="[font-family:'Inter',Helvetica] font-medium text-[#e3164f] text-base tracking-[-0.64px] leading-[normal]">
+          <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/>
+            </svg>
+          </div>
+          <span className="[font-family:'Inter',Helvetica] font-medium text-[#e3164f] text-base tracking-[-0.64px] leading-[normal] hidden md:block">
             Log out
           </span>
         </Button>

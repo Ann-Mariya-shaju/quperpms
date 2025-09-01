@@ -4,8 +4,8 @@
   "type": "module",
   "license": "MIT",
   "scripts": {
-    "dev": "concurrently \"python run_fastapi.py\" \"vite --host 0.0.0.0 --port 5000\"",
-    "dev:frontend": "vite --host 0.0.0.0 --port 5000",
+    "dev": "concurrently \"python run_fastapi.py\" \"vite --host 0.0.0.0 --port 5002\"",
+    "dev:frontend": "vite --host 0.0.0.0 --port 5002",
     "dev:backend": "python run_fastapi.py",
     "build": "vite build",
     "start": "python run_fastapi.py"
