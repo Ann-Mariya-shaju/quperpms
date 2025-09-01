@@ -23,15 +23,24 @@ export const Element = (): JSX.Element => {
           <CardContent className="p-6 h-full flex flex-col justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-[#157bf9] rounded flex items-center justify-center flex-shrink-0">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z" fill="white"/>
+                <svg
+                  width="16"
+                  height="16"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11z"
+                    fill="white"
+                  />
                 </svg>
               </div>
               <span className="opacity-70 font-medium text-[#1d1d1d] text-sm md:text-base font-inter">
                 Today&apos;s Appointments
               </span>
             </div>
-            
+
             <div className="text-left">
               <span className="font-bold text-3xl md:text-4xl text-[#1d1d1d] tracking-tight font-inter">
                 8
