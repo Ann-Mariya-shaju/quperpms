@@ -156,7 +156,7 @@ export const AppointmentDetail = (): JSX.Element => {
         </div>
 
         {activeTab === "appointments" && (
-          <div className="space-y-8">
+          <div className="space-y-6">
             <div className="flex items-start gap-4">
               <div className="w-12 h-12 bg-[#f3f4f6] rounded-full flex items-center justify-center">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -186,48 +186,44 @@ export const AppointmentDetail = (): JSX.Element => {
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               <h3 className="font-semibold text-[#000000] text-lg font-inter">
                 Appointment Details
               </h3>
               
               <div className="space-y-4">
                 {appointmentDetailsData.appointments.map((appointment, index) => (
-                  <div key={index} className="bg-[#f9fafb] rounded-lg p-6 border border-[#e5e7eb]">
-                    <div className="flex items-start justify-between">
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-4">
-                          <div>
-                            <p className="font-semibold text-[#000000] text-lg font-inter">
-                              {appointment.date}
-                            </p>
-                            <p className="text-[#6b7280] text-sm font-inter">
-                              {appointment.time}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="font-medium text-[#000000] text-base font-inter">
-                              {appointment.type}
-                            </p>
-                            <p className="text-[#6b7280] text-sm font-inter">
-                              {appointment.doctor}
-                            </p>
-                            <p className="text-[#6b7280] text-sm font-inter mt-1">
-                              {appointment.description}
-                            </p>
-                          </div>
-                        </div>
+                  <div key={index} className="flex items-start justify-between py-4">
+                    <div className="flex gap-6">
+                      <div className="text-center">
+                        <p className="font-semibold text-[#000000] text-base font-inter">
+                          {appointment.date}
+                        </p>
+                        <p className="text-[#6b7280] text-sm font-inter">
+                          {appointment.time}
+                        </p>
                       </div>
-                      <Badge className={`h-6 px-3 py-1 rounded-md font-medium text-xs font-inter ${getStatusBadge(appointment.status)}`}>
-                        {appointment.status}
-                      </Badge>
+                      <div>
+                        <p className="font-medium text-[#000000] text-base font-inter">
+                          {appointment.type}
+                        </p>
+                        <p className="text-[#6b7280] text-sm font-inter">
+                          {appointment.doctor}
+                        </p>
+                        <p className="text-[#6b7280] text-sm font-inter">
+                          {appointment.description}
+                        </p>
+                      </div>
                     </div>
+                    <Badge className={`h-6 px-3 py-1 rounded-md font-medium text-xs font-inter ${getStatusBadge(appointment.status)}`}>
+                      {appointment.status}
+                    </Badge>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
                 <h3 className="font-semibold text-[#000000] text-lg font-inter">
                   Medical History
@@ -384,7 +380,7 @@ export const AppointmentDetail = (): JSX.Element => {
 
             <Table>
               <TableHeader>
-                <TableRow className="bg-[#f9fafb] border-b border-[#e5e7eb]">
+                <TableRow className="bg-[#f8f9fa]">
                   <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Sl No.
                   </TableHead>
@@ -407,7 +403,7 @@ export const AppointmentDetail = (): JSX.Element => {
               </TableHeader>
               <TableBody>
                 {appointmentDetailsData.invoices.map((invoice, index) => (
-                  <TableRow key={invoice.id} className="bg-white border-b border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors">
+                  <TableRow key={invoice.id} className="bg-white hover:bg-[#f8f9fa] transition-colors border-b border-[#f1f3f4]">
                     <TableCell className="h-14 px-4 py-3 text-left font-normal text-[#374151] text-sm font-inter">
                       {index + 1}
                     </TableCell>

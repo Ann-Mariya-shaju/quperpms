@@ -91,31 +91,29 @@ export const AppointmentsList = (): JSX.Element => {
               Appointments Lists
             </h2>
             
-            <div className="flex flex-col md:flex-row gap-4 items-start md:items-center justify-between">
-              <div className="flex flex-col md:flex-row gap-4 items-start md:items-center">
-                <Input
-                  placeholder="dd-mm-yy"
-                  value={dateFilter}
-                  onChange={(e) => setDateFilter(e.target.value)}
-                  className="w-32 text-sm"
-                  data-testid="input-date-filter"
-                />
-                <Select value={statusFilter} onValueChange={setStatusFilter}>
-                  <SelectTrigger className="w-40" data-testid="select-status-filter">
-                    <SelectValue placeholder="All Status" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectItem value="All Status">All Status</SelectItem>
-                    <SelectItem value="Scheduled">Scheduled</SelectItem>
-                    <SelectItem value="Completed">Completed</SelectItem>
-                    <SelectItem value="No Show">No Show</SelectItem>
-                    <SelectItem value="Unscheduled">Unscheduled</SelectItem>
-                    <SelectItem value="Upcoming">Upcoming</SelectItem>
-                  </SelectContent>
-                </Select>
-              </div>
+            <div className="flex gap-4 items-center">
+              <Input
+                placeholder="dd-mm-yy"
+                value={dateFilter}
+                onChange={(e) => setDateFilter(e.target.value)}
+                className="w-32 text-sm"
+                data-testid="input-date-filter"
+              />
+              <Select value={statusFilter} onValueChange={setStatusFilter}>
+                <SelectTrigger className="w-40" data-testid="select-status-filter">
+                  <SelectValue placeholder="All Status" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="All Status">All Status</SelectItem>
+                  <SelectItem value="Scheduled">Scheduled</SelectItem>
+                  <SelectItem value="Completed">Completed</SelectItem>
+                  <SelectItem value="No Show">No Show</SelectItem>
+                  <SelectItem value="Unscheduled">Unscheduled</SelectItem>
+                  <SelectItem value="Upcoming">Upcoming</SelectItem>
+                </SelectContent>
+              </Select>
               
-              <Button variant="outline" size="sm" data-testid="button-filter">
+              <Button variant="outline" size="sm" data-testid="button-filter" className="ml-auto">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
                   <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke="currentColor" strokeWidth="2" fill="none"/>
                 </svg>
@@ -125,31 +123,31 @@ export const AppointmentsList = (): JSX.Element => {
           </div>
 
           <div className="overflow-x-auto">
-            <Table className="min-w-[800px]">
+            <Table>
               <TableHeader>
-                <TableRow className="bg-[#f9fafb] border-b border-[#e5e7eb]">
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[60px]">
+                <TableRow className="bg-[#f8f9fa]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Sl No.
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Patient ID
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[120px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Patient
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Date
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[80px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Time
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[140px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Purpose of visit
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Contact
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
                     Status
                   </TableHead>
                 </TableRow>
@@ -158,7 +156,7 @@ export const AppointmentsList = (): JSX.Element => {
                 {appointmentsData.map((appointment: Appointment, index: number) => (
                   <TableRow
                     key={`appointment-${appointment.id}`}
-                    className="bg-white border-b border-[#e5e7eb] hover:bg-[#f9fafb] transition-colors cursor-pointer"
+                    className="bg-white hover:bg-[#f8f9fa] transition-colors cursor-pointer border-b border-[#f1f3f4]"
                     onClick={() => handleRowClick(appointment.id)}
                     data-testid={`row-appointment-${appointment.id}`}
                   >
