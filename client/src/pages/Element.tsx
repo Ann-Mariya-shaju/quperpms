@@ -5,24 +5,24 @@ import { WelcomeSection } from "./sections/WelcomeSection";
 
 export const Element = (): JSX.Element => {
   return (
-    <div className="flex h-screen bg-[#f8f9fa]">
+    <div className="flex h-screen bg-[#f1f3f4]">
       <WelcomeSection />
 
-      <main className="flex-1 p-4 md:p-8 overflow-y-auto min-w-0">
-        <div className="flex flex-col items-start gap-3 mb-6 md:mb-8">
-          <h1 className="font-semibold text-[#1d1d1d] text-2xl md:text-3xl tracking-tight leading-tight font-inter">
+      <main className="flex-1 p-6 md:p-8 overflow-y-auto min-w-0 bg-white">
+        <div className="flex flex-col items-start gap-2 mb-8">
+          <h1 className="font-semibold text-[#000000] text-2xl md:text-3xl tracking-tight leading-tight font-inter">
             Welcome Back, Jack!
           </h1>
 
-          <p className="opacity-70 font-normal text-[#1d1d1d] text-sm md:text-base tracking-normal leading-relaxed font-inter">
+          <p className="text-[#6b7280] font-normal text-sm md:text-base tracking-normal leading-relaxed font-inter">
             Check your latest activity below.
           </p>
         </div>
 
-        <Card className="w-full max-w-72 h-32 mb-6 md:mb-8 bg-white rounded-lg shadow-sm border border-gray-100">
+        <Card className="w-full max-w-80 h-36 mb-8 bg-white rounded-lg border border-[#e5e7eb]">
           <CardContent className="p-6 h-full flex flex-col justify-between">
             <div className="flex items-center gap-3">
-              <div className="w-8 h-8 bg-[#157bf9] rounded flex items-center justify-center flex-shrink-0">
+              <div className="w-8 h-8 bg-[#3b82f6] rounded-md flex items-center justify-center flex-shrink-0">
                 <svg
                   width="16"
                   height="16"
@@ -36,13 +36,13 @@ export const Element = (): JSX.Element => {
                   />
                 </svg>
               </div>
-              <span className="opacity-70 font-medium text-[#1d1d1d] text-sm md:text-base font-inter">
+              <span className="text-[#6b7280] font-medium text-sm font-inter">
                 Today&apos;s Appointments
               </span>
             </div>
 
-            <div className="text-left">
-              <span className="font-bold text-3xl md:text-4xl text-[#1d1d1d] tracking-tight font-inter">
+            <div className="text-left mt-4">
+              <span className="font-bold text-4xl text-[#000000] tracking-tight font-inter">
                 8
               </span>
             </div>

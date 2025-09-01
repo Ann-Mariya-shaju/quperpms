@@ -41,18 +41,18 @@ const menuItems = [
 
 export const WelcomeSection = (): JSX.Element => {
   return (
-    <aside className="w-16 md:w-[280px] h-screen bg-[#157bf9] flex flex-col transition-all duration-300">
-      <header className="flex w-full items-center gap-2 px-3 md:px-6 py-8">
-        <div className="w-8 h-8 bg-white rounded flex items-center justify-center flex-shrink-0">
-          <span className="text-[#157bf9] font-bold text-sm">TC</span>
+    <aside className="w-16 md:w-[240px] h-screen bg-[#3b82f6] flex flex-col transition-all duration-300">
+      <header className="flex w-full items-center gap-3 px-3 md:px-4 py-6">
+        <div className="w-8 h-8 bg-white rounded-md flex items-center justify-center flex-shrink-0">
+          <span className="text-[#3b82f6] font-bold text-sm">TC</span>
         </div>
-        <h1 className="[font-family:'Plus_Jakarta_Sans',Helvetica] font-semibold text-white text-2xl tracking-[-1.92px] leading-[normal] hidden md:block">
+        <h1 className="font-semibold text-white text-xl tracking-tight leading-tight font-inter hidden md:block">
           ToothClub
         </h1>
       </header>
 
-      <nav className="flex flex-col items-start gap-4 px-3 md:px-6 flex-1">
-        <h2 className="opacity-70 [font-family:'Inter',Helvetica] font-medium text-white text-base tracking-[-0.64px] leading-[normal] hidden md:block">
+      <nav className="flex flex-col items-start gap-4 px-3 md:px-4 flex-1">
+        <h2 className="text-white/70 font-medium text-sm tracking-tight leading-normal font-inter hidden md:block">
           Menu
         </h2>
 
@@ -61,8 +61,8 @@ export const WelcomeSection = (): JSX.Element => {
             <Button
               key={item.id}
               variant="ghost"
-              className={`px-2 md:px-3 py-2.5 h-auto flex items-center gap-3 w-full justify-center md:justify-start hover:bg-[#0066e6] ${
-                item.isActive ? "bg-[#0066e6]" : ""
+              className={`px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-white/10 ${
+                item.isActive ? "bg-white/20" : ""
               }`}
               title={item.label}
             >
@@ -94,8 +94,8 @@ export const WelcomeSection = (): JSX.Element => {
                 )}
               </div>
               <span
-                className={`[font-family:'Inter',Helvetica] font-medium text-base tracking-[-0.64px] leading-[normal] hidden md:block ${
-                  item.isActive ? "text-white" : "text-white opacity-70"
+                className={`font-medium text-sm tracking-tight leading-normal font-inter hidden md:block ${
+                  item.isActive ? "text-white" : "text-white/70"
                 }`}
               >
                 {item.label}
@@ -105,10 +105,10 @@ export const WelcomeSection = (): JSX.Element => {
         </div>
       </nav>
 
-      <footer className="flex flex-col items-start gap-2 px-3 md:px-6 py-8">
+      <footer className="flex flex-col items-start gap-2 px-3 md:px-4 py-6">
         <Button
           variant="ghost"
-          className="px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start hover:bg-[#0066e6]"
+          className="px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-white/10"
           title="Log out"
         >
           <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">
@@ -116,7 +116,7 @@ export const WelcomeSection = (): JSX.Element => {
               <path d="M17 7l-1.41 1.41L18.17 11H8v2h10.17l-2.58 2.59L17 17l5-5zM4 5h8V3H4c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h8v-2H4V5z" fill="currentColor"/>
             </svg>
           </div>
-          <span className="[font-family:'Inter',Helvetica] font-medium text-[#e3164f] text-base tracking-[-0.64px] leading-[normal] hidden md:block">
+          <span className="font-medium text-[#ef4444] text-sm tracking-tight leading-normal font-inter hidden md:block">
             Log out
           </span>
         </Button>
