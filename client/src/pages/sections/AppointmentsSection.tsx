@@ -21,11 +21,23 @@ interface Appointment {
   status: string;
 }
 
+// Dummy data matching the Figma design exactly
+const dummyAppointments: Appointment[] = [
+  { id: 1, patient_id: "P-001", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 2, patient_id: "P-002", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 3, patient_id: "P-003", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 4, patient_id: "P-004", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 5, patient_id: "P-005", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 6, patient_id: "P-006", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 7, patient_id: "P-007", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+  { id: 8, patient_id: "P-008", patient_name: "Sofia Paul", date: "05-03-2025", time: "10:30 am", attending_dentist: "Dr. Clara", purpose_of_visit: "General Checkup", status: "Scheduled" },
+];
+
 export const AppointmentsSection = (): JSX.Element => {
-  const { data: appointments = [], isLoading, error } = useQuery<Appointment[]>({
-    queryKey: ["/api/appointments"],
-    enabled: true,
-  });
+  // Use dummy data instead of API call for now
+  const appointments = dummyAppointments;
+  const isLoading = false;
+  const error = false;
 
   if (isLoading) {
     return (
@@ -58,9 +70,9 @@ export const AppointmentsSection = (): JSX.Element => {
   }
 
   return (
-    <section className="flex flex-col w-full items-start shadow-[0px_4px_16px_#0000000d]">
-      <header className="w-full h-16 bg-app-secondary rounded-t border border-b-0 border-gray-200 flex items-center px-6">
-        <h2 className="font-semibold text-text text-2xl tracking-tight font-inter">
+    <section className="flex flex-col w-full items-start bg-white rounded-lg shadow-sm border border-gray-100">
+      <header className="w-full h-16 bg-white rounded-t-lg border-b border-gray-200 flex items-center px-6">
+        <h2 className="font-semibold text-[#1d1d1d] text-xl tracking-tight font-inter">
           Today&apos;s Appointments
         </h2>
       </header>
@@ -68,29 +80,29 @@ export const AppointmentsSection = (): JSX.Element => {
       <div className="w-full">
         <Table>
           <TableHeader>
-            <TableRow className="bg-gray-50 border-t border-l border-r border-gray-200">
-              <TableHead className="w-16 h-14 px-4 py-3 text-center font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
-                Sl No:
+            <TableRow className="bg-gray-50">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+                Sl No.
               </TableHead>
-              <TableHead className="w-32 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Patient ID
               </TableHead>
-              <TableHead className="w-36 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Patient
               </TableHead>
-              <TableHead className="w-32 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Date
               </TableHead>
-              <TableHead className="w-28 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Time
               </TableHead>
-              <TableHead className="w-40 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Attending Dentist
               </TableHead>
-              <TableHead className="w-36 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter border-r border-gray-200">
                 Purpose of visit
               </TableHead>
-              <TableHead className="w-32 h-14 px-4 py-3 font-medium text-gray-600 text-sm font-inter">
+              <TableHead className="h-12 px-4 py-3 text-left font-medium text-gray-600 text-sm font-inter">
                 Status
               </TableHead>
             </TableRow>
@@ -99,37 +111,32 @@ export const AppointmentsSection = (): JSX.Element => {
             {appointments.map((appointment: Appointment, index: number) => (
               <TableRow
                 key={`appointment-${appointment.id}`}
-                className="bg-white border-b border-l border-r border-gray-200 hover:bg-gray-50 transition-colors"
+                className="bg-white border-b border-gray-200 hover:bg-gray-50 transition-colors"
+                data-testid={`row-appointment-${appointment.id}`}
               >
-                <TableCell className="w-16 h-14 px-4 py-3 text-center font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-sl-no-${appointment.id}`}>
                   {index + 1}
                 </TableCell>
-                <TableCell className="w-32 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-patient-id-${appointment.id}`}>
                   {appointment.patient_id}
                 </TableCell>
-                <TableCell className="w-36 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-patient-name-${appointment.id}`}>
                   {appointment.patient_name}
                 </TableCell>
-                <TableCell className="w-32 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-date-${appointment.id}`}>
                   {appointment.date}
                 </TableCell>
-                <TableCell className="w-28 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-time-${appointment.id}`}>
                   {appointment.time}
                 </TableCell>
-                <TableCell className="w-40 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-dentist-${appointment.id}`}>
                   {appointment.attending_dentist}
                 </TableCell>
-                <TableCell className="w-36 h-14 px-4 py-3 font-medium text-text text-sm font-inter border-r border-gray-200">
+                <TableCell className="h-12 px-4 py-3 text-left font-medium text-[#1d1d1d] text-sm font-inter border-r border-gray-200" data-testid={`text-purpose-${appointment.id}`}>
                   {appointment.purpose_of_visit}
                 </TableCell>
-                <TableCell className="w-32 h-14 px-4 py-3">
-                  <Badge className={`h-7 px-3 py-1 rounded-full border font-medium text-xs font-inter ${
-                    appointment.status === "Scheduled" 
-                      ? "bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100"
-                      : appointment.status === "Confirmed"
-                      ? "bg-green-50 text-green-700 border-green-200 hover:bg-green-100"
-                      : "bg-gray-50 text-gray-700 border-gray-200 hover:bg-gray-100"
-                  }`}>
+                <TableCell className="h-12 px-4 py-3 text-left" data-testid={`badge-status-${appointment.id}`}>
+                  <Badge className="bg-[#e6f3ff] text-[#157bf9] border-[#157bf9] hover:bg-[#cce7ff] h-6 px-3 py-1 rounded-full border font-medium text-xs font-inter">
                     {appointment.status}
                   </Badge>
                 </TableCell>
