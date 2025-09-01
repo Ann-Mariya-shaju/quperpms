@@ -113,46 +113,48 @@ export const AppointmentDetail = (): JSX.Element => {
           </Button>
         </div>
 
-        <h1 className="font-semibold text-[#000000] text-2xl md:text-3xl tracking-tight leading-tight font-inter mb-8">
-          Appointment Detail
-        </h1>
+        <div className="flex flex-col gap-6">
+          <h1 className="font-semibold text-[#000000] text-2xl md:text-3xl tracking-tight leading-tight font-inter">
+            Appointment Detail
+          </h1>
 
-        <div className="border-b border-[#e5e7eb] mb-8">
-          <nav className="flex gap-8">
-            <button
-              onClick={() => setActiveTab("appointments")}
-              className={`pb-4 px-1 text-sm font-medium border-b-2 transition-colors ${
-                activeTab === "appointments"
-                  ? "text-[#3b82f6] border-[#3b82f6]"
-                  : "text-[#6b7280] border-transparent hover:text-[#374151]"
-              }`}
-              data-testid="tab-appointments"
-            >
-              Appointments
-            </button>
-            <button
-              onClick={() => setActiveTab("diagnosis")}
-              className={`pb-4 px-1 text-sm font-medium border-b-2 transition-colors ${
-                activeTab === "diagnosis"
-                  ? "text-[#3b82f6] border-[#3b82f6]"
-                  : "text-[#6b7280] border-transparent hover:text-[#374151]"
-              }`}
-              data-testid="tab-diagnosis"
-            >
-              Diagnosis
-            </button>
-            <button
-              onClick={() => setActiveTab("invoices")}
-              className={`pb-4 px-1 text-sm font-medium border-b-2 transition-colors ${
-                activeTab === "invoices"
-                  ? "text-[#3b82f6] border-[#3b82f6]"
-                  : "text-[#6b7280] border-transparent hover:text-[#374151]"
-              }`}
-              data-testid="tab-invoices"
-            >
-              Invoices
-            </button>
-          </nav>
+          <div className="border-b border-[#e5e7eb]">
+            <nav className="flex gap-8">
+              <button
+                onClick={() => setActiveTab("appointments")}
+                className={`pb-4 px-0 text-sm font-medium border-b-2 transition-colors ${
+                  activeTab === "appointments"
+                    ? "text-[#3b82f6] border-[#3b82f6]"
+                    : "text-[#6b7280] border-transparent hover:text-[#374151]"
+                }`}
+                data-testid="tab-appointments"
+              >
+                Appointments
+              </button>
+              <button
+                onClick={() => setActiveTab("diagnosis")}
+                className={`pb-4 px-0 text-sm font-medium border-b-2 transition-colors ${
+                  activeTab === "diagnosis"
+                    ? "text-[#3b82f6] border-[#3b82f6]"
+                    : "text-[#6b7280] border-transparent hover:text-[#374151]"
+                }`}
+                data-testid="tab-diagnosis"
+              >
+                Diagnosis
+              </button>
+              <button
+                onClick={() => setActiveTab("invoices")}
+                className={`pb-4 px-0 text-sm font-medium border-b-2 transition-colors ${
+                  activeTab === "invoices"
+                    ? "text-[#3b82f6] border-[#3b82f6]"
+                    : "text-[#6b7280] border-transparent hover:text-[#374151]"
+                }`}
+                data-testid="tab-invoices"
+              >
+                Invoices
+              </button>
+            </nav>
+          </div>
         </div>
 
         {activeTab === "appointments" && (
