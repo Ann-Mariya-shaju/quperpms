@@ -11,6 +11,8 @@ import { AppointmentDetail } from "@/pages/AppointmentDetail";
 import CreateAppointment from "@/pages/CreateAppointment";
 import { PatientsList } from "@/pages/PatientsList";
 import PatientProfile from "@/pages/PatientProfile";
+import { InvoicesList } from "@/pages/InvoicesList";
+import CreateInvoice from "@/pages/CreateInvoice";
 
 function Router() {
   return (
@@ -22,6 +24,8 @@ function Router() {
       <Route path="/appointments/:id" component={AppointmentDetail} />
       <Route path="/patients" component={PatientsList} />
       <Route path="/patients/:id" component={PatientProfile} />
+      <Route path="/invoices" component={InvoicesList} />
+      <Route path="/invoices/new" component={CreateInvoice} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
