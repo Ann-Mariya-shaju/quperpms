@@ -79,17 +79,17 @@ export default function CreateAppointment() {
               </div>
 
               {/* Patient Information Section */}
-              <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+              <div className="bg-white rounded-lg shadow-sm p-6">
                 <h2 className="text-lg font-semibold text-[#111827] mb-4">Patient Information</h2>
                 
                 {/* Patient Type Toggle */}
                 <div className="flex gap-0 mb-6">
                   <button
                     onClick={() => setPatientType("existing")}
-                    className={`px-6 py-2 text-sm font-medium border border-r-0 rounded-l-md transition-colors ${
+                    className={`px-6 py-2 text-sm font-medium rounded-l-md transition-colors ${
                       patientType === "existing"
-                        ? "bg-[#dbeafe] text-[#1d4ed8] border-[#3b82f6]"
-                        : "bg-white text-[#6b7280] border-[#d1d5db] hover:bg-[#f9fafb]"
+                        ? "bg-[#dbeafe] text-[#1d4ed8] shadow-sm"
+                        : "bg-white text-[#6b7280] hover:bg-[#f9fafb] shadow-sm"
                     }`}
                     data-testid="button-existing-patient"
                   >
@@ -97,10 +97,10 @@ export default function CreateAppointment() {
                   </button>
                   <button
                     onClick={() => setPatientType("new")}
-                    className={`px-6 py-2 text-sm font-medium border border-l-0 rounded-r-md transition-colors ${
+                    className={`px-6 py-2 text-sm font-medium rounded-r-md transition-colors ${
                       patientType === "new"
-                        ? "bg-[#dbeafe] text-[#1d4ed8] border-[#3b82f6]"
-                        : "bg-white text-[#6b7280] border-[#d1d5db] hover:bg-[#f9fafb]"
+                        ? "bg-[#dbeafe] text-[#1d4ed8] shadow-sm"
+                        : "bg-white text-[#6b7280] hover:bg-[#f9fafb] shadow-sm"
                     }`}
                     data-testid="button-new-patient"
                   >
@@ -167,7 +167,7 @@ export default function CreateAppointment() {
               </div>
 
               {/* Appointment Details Section */}
-              <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+              <div className="bg-white rounded-lg shadow-sm p-6">
                 <h2 className="text-lg font-semibold text-[#111827] mb-4">Appointment Details</h2>
                 
                 <div className="space-y-4">

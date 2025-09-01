@@ -39,7 +39,7 @@ export default function Settings() {
           </div>
 
           {/* Clinic Information Section */}
-          <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+          <div className="bg-white rounded-lg shadow-sm p-6">
             <div className="flex justify-between items-center mb-6">
               <h2 className="text-lg font-semibold text-[#111827]">Clinic Information</h2>
               <Button
@@ -106,7 +106,7 @@ export default function Settings() {
                 <label className="block text-sm font-medium text-[#374151] mb-2">
                   Logo
                 </label>
-                <div className="border-2 border-dashed border-[#d1d5db] rounded-lg p-8 text-center">
+                <div className="border-2 border-dashed border-[#e5e7eb] bg-[#fafbfc] rounded-lg p-8 text-center">
                   <div className="flex flex-col items-center gap-3">
                     <div className="w-12 h-12 bg-[#f3f4f6] rounded-lg flex items-center justify-center">
                       <Upload className="w-6 h-6 text-[#9ca3af]" />

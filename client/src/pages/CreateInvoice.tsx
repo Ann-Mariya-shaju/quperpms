@@ -43,7 +43,7 @@ export default function CreateInvoice() {
           </div>
 
           {/* Patient Details Section */}
-          <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+          <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-lg font-semibold text-[#111827] mb-4">Patient Details</h2>
             
             <div className="space-y-4">
@@ -102,7 +102,7 @@ export default function CreateInvoice() {
           </div>
 
           {/* Invoice Items Section */}
-          <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+          <div className="bg-white rounded-lg shadow-sm p-6">
             <div className="flex justify-between items-center mb-4">
               <h2 className="text-lg font-semibold text-[#111827]">Invoice Items</h2>
               <Button
@@ -160,7 +160,7 @@ export default function CreateInvoice() {
           </div>
 
           {/* Payment Via Section */}
-          <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+          <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-lg font-semibold text-[#111827] mb-4">Payment Via</h2>
             
             <RadioGroup value={paymentMethod} onValueChange={setPaymentMethod} className="space-y-3">
@@ -207,7 +207,7 @@ export default function CreateInvoice() {
           </div>
 
           {/* Summary Section */}
-          <div className="bg-white rounded-lg border border-[#e5e7eb] p-6">
+          <div className="bg-white rounded-lg shadow-sm p-6">
             <h2 className="text-lg font-semibold text-[#111827] mb-4">Summary</h2>
             
             <div className="space-y-2">

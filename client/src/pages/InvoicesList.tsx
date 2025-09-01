@@ -75,8 +75,8 @@ export const InvoicesList = (): JSX.Element => {
           </Link>
         </div>
 
-        <div className="bg-white rounded-lg border border-[#e5e7eb] mb-6">
-          <div className="p-6 border-b border-[#e5e7eb]">
+        <div className="bg-white rounded-lg shadow-sm mb-6">
+          <div className="p-6 border-b border-[#f3f4f6]">
             <div className="flex justify-between items-center">
               <h2 className="font-semibold text-[#000000] text-xl tracking-tight font-inter">
                 Invoices
@@ -92,7 +92,7 @@ export const InvoicesList = (): JSX.Element => {
                     data-testid="input-search-invoices"
                   />
                 </div>
-                <Button variant="outline" size="sm" data-testid="button-filter" className="ml-auto">
+                <Button variant="outline" size="sm" data-testid="button-filter" className="ml-auto border-none bg-[#f8f9fa] hover:bg-[#e9ecef] text-[#6b7280]">
                   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="mr-2">
                     <path d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" stroke="currentColor" strokeWidth="2" fill="none"/>
                   </svg>
@@ -165,7 +165,7 @@ export const InvoicesList = (): JSX.Element => {
             </Table>
           </div>
 
-          <div className="flex items-center justify-between p-6 border-t border-[#e5e7eb]">
+          <div className="flex items-center justify-between p-6 border-t border-[#f3f4f6]">
             <span className="text-sm text-[#6b7280] font-inter">
               Page 1 of 10
             </span>

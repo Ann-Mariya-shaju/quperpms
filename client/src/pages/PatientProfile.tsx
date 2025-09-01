@@ -128,7 +128,7 @@ export default function PatientProfile() {
         </div>
 
         {/* Tabs */}
-        <div className="border-b border-[#e5e7eb] mb-6">
+        <div className="border-b border-[#f3f4f6] mb-6">
           <nav className="flex gap-8">
             <button
               onClick={() => setActiveTab("information")}
@@ -296,7 +296,7 @@ export default function PatientProfile() {
             </div>
             
             {appointmentHistory.map((appointment, index) => (
-              <div key={index} className="border border-[#e5e7eb] rounded-lg p-4">
+              <div key={index} className="bg-white shadow-sm rounded-lg p-4">
                 <div className="flex justify-between items-start">
                   <div className="space-y-2">
                     <div className="flex items-center gap-4">
@@ -332,7 +332,7 @@ export default function PatientProfile() {
             </div>
             
             {invoiceHistory.map((invoice, index) => (
-              <div key={index} className="border border-[#e5e7eb] rounded-lg p-4">
+              <div key={index} className="bg-white shadow-sm rounded-lg p-4">
                 <div className="flex justify-between items-center">
                   <div className="space-y-1">
                     <div className="font-medium text-[#111827]">{invoice.invoice_number}</div>

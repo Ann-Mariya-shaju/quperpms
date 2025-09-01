@@ -117,7 +117,7 @@ export const AppointmentDetail = (): JSX.Element => {
           Appointment Detail
         </h1>
 
-        <div className="border-b border-[#e5e7eb] mb-6">
+        <div className="border-b border-[#f3f4f6] mb-6">
           <nav className="flex gap-8">
             <button
               onClick={() => setActiveTab("appointments")}
