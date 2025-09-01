@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
@@ -77,12 +77,14 @@ export const AppointmentsList = (): JSX.Element => {
               View and manage patient appointments
             </p>
           </div>
-          <Button 
-            className="bg-[#3b82f6] hover:bg-[#2563eb] text-white px-6 py-2 rounded-lg font-medium text-sm"
-            data-testid="button-new-appointment"
-          >
-            + New Appointment
-          </Button>
+          <Link href="/appointments/new">
+            <Button 
+              className="bg-[#3b82f6] hover:bg-[#2563eb] text-white px-6 py-2 rounded-lg font-medium text-sm"
+              data-testid="button-new-appointment"
+            >
+              + New Appointment
+            </Button>
+          </Link>
         </div>
 
         <div className="bg-white rounded-lg border border-[#e5e7eb] mb-6">

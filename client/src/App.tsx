@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import { Element } from "@/pages/Element";
 import { AppointmentsList } from "@/pages/AppointmentsList";
 import { AppointmentDetail } from "@/pages/AppointmentDetail";
+import CreateAppointment from "@/pages/CreateAppointment";
 
 function Router() {
   return (
@@ -15,6 +16,7 @@ function Router() {
       {/* Add pages below */}
       <Route path="/" component={Element} />
       <Route path="/appointments" component={AppointmentsList} />
+      <Route path="/appointments/new" component={CreateAppointment} />
       <Route path="/appointments/:id" component={AppointmentDetail} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
