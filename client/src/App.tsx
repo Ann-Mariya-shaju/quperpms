@@ -13,6 +13,7 @@ import { PatientsList } from "@/pages/PatientsList";
 import PatientProfile from "@/pages/PatientProfile";
 import { InvoicesList } from "@/pages/InvoicesList";
 import CreateInvoice from "@/pages/CreateInvoice";
+import Settings from "@/pages/Settings";
 
 function Router() {
   return (
@@ -26,6 +27,7 @@ function Router() {
       <Route path="/patients/:id" component={PatientProfile} />
       <Route path="/invoices" component={InvoicesList} />
       <Route path="/invoices/new" component={CreateInvoice} />
+      <Route path="/settings" component={Settings} />
       {/* Fallback to 404 */}
       <Route component={NotFound} />
     </Switch>
