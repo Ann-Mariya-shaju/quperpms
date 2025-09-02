@@ -5,78 +5,41 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { WelcomeSection } from "./sections/WelcomeSection";
 
 export default function CreateAppointment() {
   const [patientType, setPatientType] = useState<"existing" | "new">("existing");
 
   return (
-    <div className="min-h-screen bg-[#f8fafc]">
-      <div className="flex flex-col lg:flex-row">
-        {/* Sidebar - hidden on mobile, shown on larger screens */}
-        <div className="hidden lg:block w-64 bg-[#157bf9] min-h-screen">
-          <div className="p-6">
-            <div className="flex items-center gap-2 text-white">
-              <div className="w-8 h-8 bg-white rounded flex items-center justify-center">
-                <div className="w-4 h-4 bg-[#157bf9] rounded"></div>
-              </div>
-              <span className="font-semibold text-lg">ToothClub</span>
-            </div>
-            <nav className="mt-8 space-y-2">
-              <Link href="/">
-                <div className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
-                  <span className="text-sm">🏠</span>
-                  <span className="text-sm font-medium">Dashboard</span>
-                </div>
-              </Link>
-              <Link href="/appointments">
-                <div className="flex items-center gap-3 px-3 py-2 text-white bg-white/20 rounded-lg">
-                  <span className="text-sm">📅</span>
-                  <span className="text-sm font-medium">Appointments</span>
-                </div>
-              </Link>
-              <div className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
-                <span className="text-sm">👥</span>
-                <span className="text-sm font-medium">Patients</span>
-              </div>
-              <div className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
-                <span className="text-sm">💳</span>
-                <span className="text-sm font-medium">Invoices</span>
-              </div>
-              <div className="flex items-center gap-3 px-3 py-2 text-white/80 hover:text-white hover:bg-white/10 rounded-lg transition-colors">
-                <span className="text-sm">⚙️</span>
-                <span className="text-sm font-medium">Settings</span>
-              </div>
-            </nav>
+    <div className="flex h-screen bg-[#f1f3f4]">
+      <WelcomeSection />
+
+      <main className="flex-1 p-6 md:p-8 overflow-y-auto min-w-0 bg-white">
+        <div className="max-w-4xl mx-auto">
+          {/* Header with Back Button */}
+          <div className="flex items-center gap-3 mb-6">
+            <Link href="/appointments">
+              <Button
+                variant="ghost"
+                size="sm"
+                className="flex items-center gap-2 text-[#6b7280] hover:text-[#374151]"
+                data-testid="button-back-appointments"
+              >
+                <ChevronLeft className="w-4 h-4" />
+                Back to Appointments
+              </Button>
+            </Link>
           </div>
-        </div>
 
-        {/* Main Content */}
-        <div className="flex-1 p-6">
-          <div className="max-w-4xl mx-auto">
-            {/* Header with Back Button */}
-            <div className="flex items-center gap-3 mb-6">
-              <Link href="/appointments">
-                <Button
-                  variant="ghost"
-                  size="sm"
-                  className="flex items-center gap-2 text-[#6b7280] hover:text-[#374151]"
-                  data-testid="button-back-appointments"
-                >
-                  <ChevronLeft className="w-4 h-4" />
-                  Back to Appointments
-                </Button>
-              </Link>
+          <div className="space-y-6">
+            <div>
+              <h1 className="font-semibold text-[#000000] text-2xl md:text-3xl tracking-tight leading-tight font-inter">
+                Create New Appointment
+              </h1>
+              <p className="text-[#6b7280] text-sm mt-1">
+                Easily schedule patient appointments.
+              </p>
             </div>
-
-            <div className="space-y-6">
-              <div>
-                <h1 className="font-semibold text-[#000000] text-2xl md:text-3xl tracking-tight leading-tight font-inter">
-                  Create New Appointment
-                </h1>
-                <p className="text-[#6b7280] text-sm mt-1">
-                  Easily schedule patient appointments.
-                </p>
-              </div>
 
               {/* Patient Information Section */}
               <div className="bg-white rounded-lg shadow-sm p-6">
@@ -268,10 +231,9 @@ export default function CreateAppointment() {
                   Confirm Appointment
                 </Button>
               </div>
-            </div>
           </div>
         </div>
-      </div>
+      </main>
     </div>
   );
 }

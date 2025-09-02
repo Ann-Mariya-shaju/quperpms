@@ -128,28 +128,28 @@ export const AppointmentsList = (): JSX.Element => {
             <Table>
               <TableHeader>
                 <TableRow className="bg-[#f8f9fa]">
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Sl No.
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Patient ID
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Patient
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Date
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Time
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Purpose of visit
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Contact
                   </TableHead>
-                  <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter">
+                  <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter bg-[#f8f9fa]">
                     Status
                   </TableHead>
                 </TableRow>

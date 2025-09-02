@@ -34,18 +34,18 @@ export const WelcomeSection = (): JSX.Element => {
   const [location] = useLocation();
 
   return (
-    <aside className="w-16 md:w-[240px] h-screen bg-[#3b82f6] flex flex-col transition-all duration-300">
+    <aside className="w-16 md:w-[240px] h-screen bg-white border-r border-[#f3f4f6] flex flex-col transition-all duration-300">
       <header className="flex w-full items-center gap-3 px-3 md:px-4 py-6">
-        <div className="w-8 h-8 bg-white rounded-md flex items-center justify-center flex-shrink-0">
-          <span className="text-[#3b82f6] font-bold text-sm">TC</span>
+        <div className="w-8 h-8 bg-[#3b82f6] rounded-md flex items-center justify-center flex-shrink-0">
+          <span className="text-white font-bold text-sm">T</span>
         </div>
-        <h1 className="font-semibold text-white text-xl tracking-tight leading-tight font-inter hidden md:block">
+        <h1 className="font-semibold text-[#000000] text-xl tracking-tight leading-tight font-inter hidden md:block">
           ToothClub
         </h1>
       </header>
 
       <nav className="flex flex-col items-start gap-4 px-3 md:px-4 flex-1">
-        <h2 className="text-white/70 font-medium text-sm tracking-tight leading-normal font-inter hidden md:block">
+        <h2 className="text-[#6b7280] font-medium text-sm tracking-tight leading-normal font-inter hidden md:block">
           Menu
         </h2>
 
@@ -56,8 +56,8 @@ export const WelcomeSection = (): JSX.Element => {
             <Link key={item.id} href={item.path}>
               <Button
                 variant="ghost"
-                className={`px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-white/10 ${
-                  isActive ? "bg-white/20" : ""
+                className={`px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-[#f8f9fa] ${
+                  isActive ? "bg-[#dbeafe] text-[#1d4ed8]" : "text-[#6b7280]"
                 }`}
                 title={item.label}
               >
@@ -90,7 +90,7 @@ export const WelcomeSection = (): JSX.Element => {
               </div>
               <span
                 className={`font-medium text-sm tracking-tight leading-normal font-inter hidden md:block ${
-                  isActive ? "text-white" : "text-white/70"
+                  isActive ? "text-[#1d4ed8]" : "text-[#6b7280]"
                 }`}
               >
                 {item.label}
@@ -105,7 +105,7 @@ export const WelcomeSection = (): JSX.Element => {
       <footer className="flex flex-col items-start gap-2 px-3 md:px-4 py-6">
         <Button
           variant="ghost"
-          className="px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-white/10"
+          className="px-2 md:px-3 py-2 h-auto flex items-center gap-3 w-full justify-center md:justify-start rounded-lg hover:bg-[#f8f9fa] text-[#6b7280]"
           title="Log out"
         >
           <div className="w-6 h-6 flex items-center justify-center flex-shrink-0">

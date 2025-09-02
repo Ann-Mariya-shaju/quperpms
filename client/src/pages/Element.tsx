@@ -19,7 +19,7 @@ export const Element = (): JSX.Element => {
           </p>
         </div>
 
-        <Card className="w-full max-w-80 h-36 mb-8 bg-white rounded-lg border border-[#e5e7eb]">
+        <Card className="w-full max-w-80 h-36 mb-8 bg-white rounded-lg shadow-sm">
           <CardContent className="p-6 h-full flex flex-col justify-between">
             <div className="flex items-center gap-3">
               <div className="w-8 h-8 bg-[#3b82f6] rounded-md flex items-center justify-center flex-shrink-0">

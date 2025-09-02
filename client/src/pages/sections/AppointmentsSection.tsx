@@ -70,8 +70,8 @@ export const AppointmentsSection = (): JSX.Element => {
   }
 
   return (
-    <section className="flex flex-col w-full items-start bg-white rounded-lg border border-[#e5e7eb]">
-      <header className="w-full h-16 bg-white rounded-t-lg border-b border-[#e5e7eb] flex items-center px-6">
+    <section className="flex flex-col w-full items-start bg-white rounded-lg shadow-sm">
+      <header className="w-full h-16 bg-white rounded-t-lg border-b border-[#f3f4f6] flex items-center px-6">
         <h2 className="font-semibold text-[#000000] text-xl tracking-tight font-inter">
           Today&apos;s Appointments
         </h2>
@@ -80,29 +80,29 @@ export const AppointmentsSection = (): JSX.Element => {
       <div className="w-full overflow-x-auto">
         <Table className="min-w-[800px]">
           <TableHeader>
-            <TableRow className="bg-[#f9fafb] border-b border-[#e5e7eb]">
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[60px]">
+            <TableRow className="bg-[#f8f9fa] border-b border-[#e5e7eb]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[60px] bg-[#f8f9fa]">
                 Sl No.
               </TableHead>
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[100px] bg-[#f8f9fa]">
                 Patient ID
               </TableHead>
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[120px]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[120px] bg-[#f8f9fa]">
                 Patient
               </TableHead>
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[100px] bg-[#f8f9fa]">
                 Date
               </TableHead>
               <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[80px]">
                 Time
               </TableHead>
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[140px]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[140px] bg-[#f8f9fa]">
                 Attending Dentist
               </TableHead>
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[140px]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[140px] bg-[#f8f9fa]">
                 Purpose of visit
               </TableHead>
-              <TableHead className="h-12 px-4 py-3 text-left font-medium text-[#6b7280] text-sm font-inter min-w-[100px]">
+              <TableHead className="h-12 px-4 py-3 text-left font-semibold text-[#374151] text-sm font-inter min-w-[100px] bg-[#f8f9fa]">
                 Status
               </TableHead>
             </TableRow>
