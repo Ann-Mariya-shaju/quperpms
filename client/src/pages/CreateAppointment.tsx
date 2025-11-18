@@ -132,7 +132,6 @@ export default function CreateAppointment() {
               {/* Appointment Details Section */}
               <div className="bg-white rounded-lg shadow-sm p-6">
                 <h2 className="text-lg font-semibold text-[#111827] mb-4">Appointment Details</h2>
-                
                 <div className="space-y-4">
                   <div>
                     <label className="block text-sm font-medium text-[#374151] mb-1">

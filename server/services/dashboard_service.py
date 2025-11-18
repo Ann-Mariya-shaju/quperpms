@@ -25,4 +25,4 @@ class DashboardService:
             "total_invoices": total_invoices,
             "pending_invoices": pending_invoices,
             "today_appointments": today_appointments,
-        }
+        }                                                               

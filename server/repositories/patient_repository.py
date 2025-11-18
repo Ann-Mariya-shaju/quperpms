@@ -1,58 +1,47 @@
-"""Patient repository with hardcoded data and CRUD operations"""
-
+# server/repositories/patient_repository.py
 from typing import List, Optional, Dict, Any
+from sqlalchemy.orm import Session
+from uuid import UUID, uuid4
+from ..db.models import Patient  # Your SQLAlchemy model
 
 class PatientRepository:
-    def __init__(self):
-        # Hardcoded patients data
-        self._patients: List[Dict[str, Any]] = [
-            {
-                "id": 1,
-                "patient_id": "P-001",
-                "name": "Sofia Paul",
-                "phone": "+1234567890",
-                "email": "sofia.paul@email.com",
-                "date_of_birth": "1990-05-15",
-                "address": "123 Main St, City",
-                "emergency_contact": "+0987654321",
-            },
-            {
-                "id": 2,
-                "patient_id": "P-002",
-                "name": "John Smith",
-                "phone": "+1234567891",
-                "email": "john.smith@email.com",
-                "date_of_birth": "1985-08-22",
-                "address": "456 Oak Ave, City",
-                "emergency_contact": "+0987654322",
-            },
-        ]
+    def get_all(self, db: Session) -> List[Dict[str, Any]]:
+        patients = db.query(Patient).all()
+        return [self._to_dict(p) for p in patients]
 
-    def get_all(self) -> List[Dict[str, Any]]:
-        """Get all patients"""
-        return self._patients
+    def get_by_id(self, db: Session, patient_id: UUID) -> Optional[Dict[str, Any]]:
+        patient = db.query(Patient).filter(Patient.id == patient_id).first()
+        return self._to_dict(patient) if patient else None
 
-    def get_by_id(self, patient_id: int) -> Optional[Dict[str, Any]]:
-        """Get patient by ID"""
-        return next((p for p in self._patients if p["id"] == patient_id), None)
+    def create(self, db: Session, patient_data: Dict[str, Any]) -> Dict[str, Any]:
+        patient_data["id"] = uuid4()
+        patient = Patient(**patient_data)
+        db.add(patient)
+        db.commit()
+        db.refresh(patient)
+        return self._to_dict(patient)
 
-    def create(self, patient_data: Dict[str, Any]) -> Dict[str, Any]:
-        """Create new patient"""
-        new_id = max([p["id"] for p in self._patients], default=0) + 1
-        patient_data["id"] = new_id
-        self._patients.append(patient_data)
-        return patient_data
-
-    def update(self, patient_id: int, patient_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
-        """Update patient"""
-        index = next((i for i, p in enumerate(self._patients) if p["id"] == patient_id), None)
-        if index is None:
+    def update(self, db: Session, patient_id: UUID, patient_data: Dict[str, Any]) -> Optional[Dict[str, Any]]:
+        patient = db.query(Patient).filter(Patient.id == patient_id).first()
+        if not patient:
             return None
-        
-        patient_data["id"] = patient_id
-        self._patients[index] = patient_data
-        return patient_data
+        for key, value in patient_data.items():
+            if value is not None:
+                setattr(patient, key, value)
+        db.commit()
+        db.refresh(patient)
+        return self._to_dict(patient)
 
-    def count_total(self) -> int:
-        """Count total patients"""
-        return len(self._patients)
+    def _to_dict(self, patient) -> Dict[str, Any]:
+        if not patient:
+            return None
+        return {
+            "id": patient.id,
+            "patient_id": patient.patient_id,
+            "name": patient.name,
+            "phone": patient.phone,
+            "email": patient.email,
+            "date_of_birth": str(patient.date_of_birth) if patient.date_of_birth else None,
+            "address": patient.address,
+            "emergency_contact": patient.emergency_contact,
+        }

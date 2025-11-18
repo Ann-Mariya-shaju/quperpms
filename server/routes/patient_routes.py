@@ -1,29 +1,28 @@
-"""Patient routes - HTTP layer for patient management"""
-
-from fastapi import APIRouter
+# server/routes/patient_routes.py
+from fastapi import APIRouter, Depends, HTTPException, status
 from typing import List
-from ..models.patient_models import Patient, PatientCreate, PatientUpdate
+from uuid import UUID
+from sqlalchemy.orm import Session
+from ..db.connection import get_db
 from ..services.patient_service import PatientService
+from ..models.patient_models import PatientCreate, PatientUpdate, PatientResponse
 
 router = APIRouter(tags=["patients"])
-patient_service = PatientService()
+service = PatientService()
 
-@router.get("/api/patients", response_model=List[Patient])
-async def get_patients():
-    """Get all patients"""
-    return patient_service.get_all_patients()
+# Note: paths are relative because main.py mounts this router with prefix="/api/patients"
+@router.get("/", response_model=List[PatientResponse])
+async def get_patients(db: Session = Depends(get_db)):
+    return service.get_all_patients(db)
 
-@router.post("/api/patients", response_model=Patient)
-async def create_patient(patient: PatientCreate):
-    """Create a new patient"""
-    return patient_service.create_patient(patient)
+@router.post("/", response_model=PatientResponse, status_code=status.HTTP_201_CREATED)
+async def create_patient(patient: PatientCreate, db: Session = Depends(get_db)):
+    return service.create_patient(db, patient)
 
-@router.get("/api/patients/{patient_id}", response_model=Patient)
-async def get_patient(patient_id: int):
-    """Get a specific patient"""
-    return patient_service.get_patient_by_id(patient_id)
+@router.get("/{patient_id}", response_model=PatientResponse)
+async def get_patient(patient_id: UUID, db: Session = Depends(get_db)):
+    return service.get_patient_by_id(db, patient_id)
 
-@router.put("/api/patients/{patient_id}", response_model=Patient)
-async def update_patient(patient_id: int, patient: PatientUpdate):
-    """Update a patient"""
-    return patient_service.update_patient(patient_id, patient)
+@router.put("/{patient_id}", response_model=PatientResponse)
+async def update_patient(patient_id: UUID, patient: PatientUpdate, db: Session = Depends(get_db)):
+    return service.update_patient(db, patient_id, patient)
